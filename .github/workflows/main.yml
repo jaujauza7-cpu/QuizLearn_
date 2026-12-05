@@ -17,6 +17,12 @@ jobs:
       - name: Ambil kode
         uses: actions/checkout@v4
 
+      - name: Rapikan folder project
+        run: DIR=$(dirname "$(find . -name pubspec.yaml -not -path './.git/*' | head -1)"); echo "Folder project - $DIR"; if [ "$DIR" != "." ]; then cp -r "$DIR"/. . ; fi
+
+      - name: Cek isi project
+        run: ls -la && ls lib && test -f lib/main.dart
+
       - name: Pasang Java
         uses: actions/setup-java@v4
         with:
