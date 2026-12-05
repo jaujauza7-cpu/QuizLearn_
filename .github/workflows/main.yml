@@ -17,11 +17,9 @@ jobs:
       - name: Ambil kode
         uses: actions/checkout@v4
 
-      - name: Rapikan folder project
-        run: DIR=$(dirname "$(find . -name pubspec.yaml -not -path './.git/*' | head -1)"); echo "Folder project - $DIR"; if [ "$DIR" != "." ]; then cp -r "$DIR"/. . ; fi
-
-      - name: Cek isi project
-        run: ls -la && ls lib && test -f lib/main.dart
+      - name: Siapkan project dari zip
+        run: |
+          Z=$(find . -maxdepth 2 -name '*.zip' -not -path './.git/*' | head -1); if [ ! -f lib/main.dart ] && [ -n "$Z" ]; then mkdir -p /tmp/proyek && unzip -o -q "$Z" -d /tmp/proyek; fi; P=$(find /tmp/proyek . -name pubspec.yaml -not -path './.git/*' 2>/dev/null | head -1); DIR=$(dirname "$P"); echo "Project ada di $DIR"; if [ "$DIR" != "." ]; then cp -a "$DIR"/. . ; fi; ls; test -f lib/main.dart
 
       - name: Pasang Java
         uses: actions/setup-java@v4
