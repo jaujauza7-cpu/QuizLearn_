@@ -17,9 +17,19 @@ jobs:
       - name: Ambil kode
         uses: actions/checkout@v4
 
-      - name: Siapkan project dari zip
+      - name: Rapikan file ke folder yang benar
         run: |
-          Z=$(find . -maxdepth 2 -name '*.zip' -not -path './.git/*' | head -1); if [ ! -f lib/main.dart ] && [ -n "$Z" ]; then mkdir -p /tmp/proyek && unzip -o -q "$Z" -d /tmp/proyek; fi; P=$(find /tmp/proyek . -name pubspec.yaml -not -path './.git/*' 2>/dev/null | head -1); DIR=$(dirname "$P"); echo "Project ada di $DIR"; if [ "$DIR" != "." ]; then cp -a "$DIR"/. . ; fi; ls; test -f lib/main.dart
+          mkdir -p lib/models lib/services lib/data lib/pages lib/components assets/images launcher
+          mv main.dart theme.dart lib/ || true
+          mv hasil_model.dart kategori_model.dart soal_model.dart user_model.dart lib/models/ || true
+          mv auth_service.dart quiz_service.dart soal_service.dart lib/services/ || true
+          mv bank_soal.dart lib/data/ || true
+          mv beranda_tab.dart daftar_soal_page.dart form_soal_page.dart hasil_page.dart home_page.dart kategori_page.dart kelola_soal_page.dart login_page.dart pembahasan_page.dart profil_page.dart quiz_page.dart riwayat_tab.dart splash_page.dart tentang_sekolah_page.dart lib/pages/ || true
+          mv header_bar.dart kartu_kategori.dart kartu_nilai.dart opsi_jawaban.dart timer_kuis.dart tombol_utama.dart lib/components/ || true
+          mv logo_sekolah.png school_scene.png trophy.png assets/images/ || true
+          mv ic_launcher_mdpi.png ic_launcher_hdpi.png ic_launcher_xhdpi.png ic_launcher_xxhdpi.png ic_launcher_xxxhdpi.png launcher/ || true
+          ls lib lib/pages
+          test -f lib/main.dart
 
       - name: Pasang Java
         uses: actions/setup-java@v4
